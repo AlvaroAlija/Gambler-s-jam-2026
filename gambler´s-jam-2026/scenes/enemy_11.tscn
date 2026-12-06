@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://le7vlq21yqmd"]
 
 [ext_resource type="Script" uid="uid://d1grwwffnky2m" path="res://scripts/enemy_11.gd" id="1_ypu6k"]
-[ext_resource type="Theme" uid="uid://ck7x0j37cejgn" path="res://scenes/new_theme.tres" id="2_xgjik"]
+[ext_resource type="Theme" uid="uid://ck7x0j37cejgn" path="res://new_theme.tres" id="2_xgjik"]
 
 [node name="enemy_11" type="Node2D" unique_id=1555147275]
 script = ExtResource("1_ypu6k")

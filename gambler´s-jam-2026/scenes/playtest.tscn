@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://b8nue6khh8eun" path="res://scenes/player.tscn" id="1_ubb3c"]
 [ext_resource type="PackedScene" uid="uid://x7xd7okgp8gw" path="res://scenes/playtest_level.tscn" id="2_dx2l5"]
+[ext_resource type="PackedScene" uid="uid://cws7qosyqyh4k" path="res://scenes/moving_platform_1.tscn" id="4_2wbsa"]
 [ext_resource type="PackedScene" uid="uid://le7vlq21yqmd" path="res://scenes/enemy_11.tscn" id="4_k6idk"]
 
 [node name="playtest" type="Node2D" unique_id=1832967372]
@@ -22,3 +23,6 @@ position = Vector2(3, -225)
 [node name="Camera2D" type="Camera2D" parent="player/camera offset" unique_id=1323586090]
 zoom = Vector2(0.5, 0.5)
 position_smoothing_enabled = true
+
+[node name="moving_platform_1" parent="." unique_id=1304411473 instance=ExtResource("4_2wbsa")]
+position = Vector2(729, 307)

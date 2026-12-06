@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://le7vlq21yqmd"]
+
+[ext_resource type="Script" uid="uid://d1grwwffnky2m" path="res://scripts/enemy_11.gd" id="1_ypu6k"]
+[ext_resource type="Theme" uid="uid://ck7x0j37cejgn" path="res://scenes/new_theme.tres" id="2_xgjik"]
+
+[node name="enemy_11" type="Node2D" unique_id=1555147275]
+script = ExtResource("1_ypu6k")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=226614094]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1295902936]
+offset_right = 1151.0
+offset_bottom = 183.0
+color = Color(0.21176471, 0.21176471, 0.21176471, 0.8666667)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1388558607]
+offset_left = 14.0
+offset_top = 64.0
+offset_right = 1145.0
+offset_bottom = 127.0
+theme_override_constants/separation = 144
+
+[node name="speed" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=457307790]
+layout_mode = 2
+offset_transform_enabled = true
+theme = ExtResource("2_xgjik")
+text = "SPEED"
+
+[node name="jump" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1681682510]
+layout_mode = 2
+offset_transform_enabled = true
+theme = ExtResource("2_xgjik")
+text = "JUMP"
+
+[node name="platforms" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1864627763]
+layout_mode = 2
+offset_transform_enabled = true
+theme = ExtResource("2_xgjik")
+text = "PLATFORMS"
+
+[node name="gravity" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1126977210]
+layout_mode = 2
+offset_transform_enabled = true
+theme = ExtResource("2_xgjik")
+text = "GRAVITY"

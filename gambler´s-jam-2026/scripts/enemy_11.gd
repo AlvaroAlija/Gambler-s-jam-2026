@@ -1,0 +1,76 @@
+extends Node2D
+
+@export var player: CharacterBody2D
+@export var change_interval:= 5.0
+@onready var label:= $Label
+
+@onready var speed: Label = $CanvasLayer/HBoxContainer/speed
+@onready var jump: Label = $CanvasLayer/HBoxContainer/jump
+@onready var platforms: Label = $CanvasLayer/HBoxContainer/platforms
+@onready var gravity: Label = $CanvasLayer/HBoxContainer/gravity
+
+
+enum State {
+	GRAVITY,
+	ENEMY_SPAWN,
+	JUMP_FORCE,
+	PLATFORMS_SPEED
+}
+
+var current_state: State
+var timer:= 0.0
+
+func _ready():
+	randomize()
+	_change_state()
+
+
+func _process(delta):
+	timer -= delta
+
+	if timer <= 0.0:
+		_change_state()
+
+
+func _change_state():
+	var previous_state = current_state if timer != 0.0 else -1
+
+	var new_state = randi_range(0, State.size() - 1)
+
+	while new_state == previous_state:
+		new_state = randi_range(0, State.size() - 1)
+
+	_deactivate_state(current_state)
+	current_state = new_state
+	_activate_state(current_state)
+
+	timer = change_interval
+
+
+func _activate_state(state: State):
+	match state:
+		State.GRAVITY:
+			print("Gravedad al 11")
+			gravity.offset_transform_scale = Vector2(2,2)
+		State.ENEMY_SPAWN:
+			print("Spawn al 11")
+		State.PLATFORMS_SPEED:
+			print("Plataformas al 11")
+			platforms.offset_transform_scale = Vector2(2,2)
+		State.JUMP_FORCE:
+			print("Salto al 11")
+			jump.offset_transform_scale = Vector2(2,2)
+
+func _deactivate_state(state: State):
+	match state:
+		State.GRAVITY:
+			print("Gravedad normal")
+			gravity.offset_transform_scale = Vector2(1,1)
+		State.ENEMY_SPAWN:
+			print("Spawn normal")
+		State.PLATFORMS_SPEED:
+			print("Plataformas normales")
+			platforms.offset_transform_scale = Vector2(1,1)
+		State.JUMP_FORCE:
+			print("Salto normal")
+			jump.offset_transform_scale = Vector2(1,1)

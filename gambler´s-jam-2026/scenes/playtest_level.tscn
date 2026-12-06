@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://x7xd7okgp8gw"]
+
+[node name="playtest_level" type="Node2D" unique_id=129655081]
+
+[node name="gorund" type="StaticBody2D" parent="." unique_id=1356425743]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="gorund" unique_id=1316660475]
+polygon = PackedVector2Array(1500, 0, 1500, 200, 0, 200, 0, 0)
+
+[node name="Polygon2D" type="Polygon2D" parent="gorund" unique_id=182312396]
+polygon = PackedVector2Array(1500, 0, 1500, 200, 0, 200, 0, 0)

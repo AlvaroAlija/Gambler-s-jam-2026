@@ -62,12 +62,14 @@ func _activate_state(state: State):
 		State.JUMP_FORCE:
 			print("Salto al 11")
 			jump.offset_transform_scale = Vector2(1.5,1.5)
+			player.JUMP_VELOCITY = -800
 
 func _deactivate_state(state: State):
 	match state:
 		State.GRAVITY:
 			print("Gravedad normal")
 			gravity.offset_transform_scale = Vector2(1,1)
+			gravity.scale = Vector2(1,1)
 		State.ENEMY_SPAWN:
 			print("Spawn normal")
 			enemy_spawn.offset_transform_scale = Vector2(1,1)
@@ -77,3 +79,4 @@ func _deactivate_state(state: State):
 		State.JUMP_FORCE:
 			print("Salto normal")
 			jump.offset_transform_scale = Vector2(1,1)
+			player.JUMP_VELOCITY = -400

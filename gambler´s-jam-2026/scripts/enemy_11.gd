@@ -52,7 +52,7 @@ func _activate_state(state: State):
 		State.GRAVITY:
 			print("Gravedad al 11")
 			gravity.offset_transform_scale = Vector2(1.5,1.5)
-			gravity.scale = Vector2(2,2)
+			player.gravity_scale = 0.5
 		State.ENEMY_SPAWN:
 			print("Spawn al 11")
 			enemy_spawn.offset_transform_scale = Vector2(1.5,1.5)
@@ -69,7 +69,7 @@ func _deactivate_state(state: State):
 		State.GRAVITY:
 			print("Gravedad normal")
 			gravity.offset_transform_scale = Vector2(1,1)
-			gravity.scale = Vector2(1,1)
+			player.gravity_scale = 1
 		State.ENEMY_SPAWN:
 			print("Spawn normal")
 			enemy_spawn.offset_transform_scale = Vector2(1,1)

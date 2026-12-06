@@ -52,8 +52,6 @@ func _activate_state(state: State):
 		State.GRAVITY:
 			print("Gravedad al 11")
 			gravity.offset_transform_scale = Vector2(1.5,1.5)
-			
-			
 		State.ENEMY_SPAWN:
 			print("Spawn al 11")
 			enemy_spawn.offset_transform_scale = Vector2(1.5,1.5)
@@ -75,14 +73,12 @@ func _deactivate_state(state: State):
 		State.GRAVITY:
 			print("Gravedad normal")
 			gravity.offset_transform_scale = Vector2(1,1)
-			player.gravity_scale = 1
 		State.ENEMY_SPAWN:
 			print("Spawn normal")
 			enemy_spawn.offset_transform_scale = Vector2(1,1)
 		State.PLATFORMS_SPEED:
 			print("Plataformas normales")
 			platforms.offset_transform_scale = Vector2(1,1)
-			platforms.offset_transform_scale = Vector2(1.5, 1.5)
 
 			var platforms: Array = get_tree().get_nodes_in_group("platforms")
 
@@ -93,6 +89,5 @@ func _deactivate_state(state: State):
 			jump.offset_transform_scale = Vector2(1,1)
 			player.JUMP_VELOCITY = -600
 func _physics_process(delta: float) -> void:
-	if current_state==State.GRAVITY:
-		player.velocity.y= -200
-	
+	if current_state == State.GRAVITY:
+		player.velocity.y = -200

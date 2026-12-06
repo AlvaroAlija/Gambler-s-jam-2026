@@ -16,6 +16,7 @@ player = NodePath("../player")
 
 [node name="player" parent="." unique_id=1280178743 instance=ExtResource("1_ubb3c")]
 position = Vector2(-3, 0)
+JUMP_VELOCITY = -600.0
 
 [node name="camera offset" type="Node2D" parent="player" unique_id=1386963108]
 position = Vector2(3, -225)
@@ -25,4 +26,4 @@ zoom = Vector2(0.5, 0.5)
 position_smoothing_enabled = true
 
 [node name="moving_platform_1" parent="." unique_id=1304411473 instance=ExtResource("4_2wbsa")]
-position = Vector2(729, 307)
+position = Vector2(729, 240)

@@ -4,7 +4,7 @@ extends Node2D
 @export var change_interval:= 5.0
 @onready var label:= $Label
 
-@onready var speed: Label = $CanvasLayer/HBoxContainer/speed
+@onready var enemy_spawn: Label = $CanvasLayer/HBoxContainer/enemy_spawn
 @onready var jump: Label = $CanvasLayer/HBoxContainer/jump
 @onready var platforms: Label = $CanvasLayer/HBoxContainer/platforms
 @onready var gravity: Label = $CanvasLayer/HBoxContainer/gravity
@@ -51,15 +51,17 @@ func _activate_state(state: State):
 	match state:
 		State.GRAVITY:
 			print("Gravedad al 11")
-			gravity.offset_transform_scale = Vector2(2,2)
+			gravity.offset_transform_scale = Vector2(1.5,1.5)
+			gravity.scale = Vector2(2,2)
 		State.ENEMY_SPAWN:
 			print("Spawn al 11")
+			enemy_spawn.offset_transform_scale = Vector2(1.5,1.5)
 		State.PLATFORMS_SPEED:
 			print("Plataformas al 11")
-			platforms.offset_transform_scale = Vector2(2,2)
+			platforms.offset_transform_scale = Vector2(1.5,1.5)
 		State.JUMP_FORCE:
 			print("Salto al 11")
-			jump.offset_transform_scale = Vector2(2,2)
+			jump.offset_transform_scale = Vector2(1.5,1.5)
 
 func _deactivate_state(state: State):
 	match state:
@@ -68,6 +70,7 @@ func _deactivate_state(state: State):
 			gravity.offset_transform_scale = Vector2(1,1)
 		State.ENEMY_SPAWN:
 			print("Spawn normal")
+			enemy_spawn.offset_transform_scale = Vector2(1,1)
 		State.PLATFORMS_SPEED:
 			print("Plataformas normales")
 			platforms.offset_transform_scale = Vector2(1,1)

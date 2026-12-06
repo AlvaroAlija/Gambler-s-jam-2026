@@ -18,13 +18,13 @@ offset_left = 14.0
 offset_top = 64.0
 offset_right = 1145.0
 offset_bottom = 127.0
-theme_override_constants/separation = 144
+theme_override_constants/separation = 64
 
-[node name="speed" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=457307790]
+[node name="enemy_spawn" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=457307790]
 layout_mode = 2
 offset_transform_enabled = true
 theme = ExtResource("2_xgjik")
-text = "SPEED"
+text = "ENEMY SPAWN"
 
 [node name="jump" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=1681682510]
 layout_mode = 2

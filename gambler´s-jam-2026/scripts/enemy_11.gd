@@ -59,7 +59,12 @@ func _activate_state(state: State):
 			enemy_spawn.offset_transform_scale = Vector2(1.5,1.5)
 		State.PLATFORMS_SPEED:
 			print("Plataformas al 11")
-			platforms.offset_transform_scale = Vector2(1.5,1.5)
+			platforms.offset_transform_scale = Vector2(1.5, 1.5)
+
+			var platforms: Array = get_tree().get_nodes_in_group("platforms")
+
+			for platform in platforms:
+				platform.get_node("AnimationPlayer").speed_scale = 5.0
 		State.JUMP_FORCE:
 			print("Salto al 11")
 			jump.offset_transform_scale = Vector2(1.5,1.5)
@@ -77,6 +82,12 @@ func _deactivate_state(state: State):
 		State.PLATFORMS_SPEED:
 			print("Plataformas normales")
 			platforms.offset_transform_scale = Vector2(1,1)
+			platforms.offset_transform_scale = Vector2(1.5, 1.5)
+
+			var platforms: Array = get_tree().get_nodes_in_group("platforms")
+
+			for platform in platforms:
+				platform.get_node("AnimationPlayer").speed_scale = 1
 		State.JUMP_FORCE:
 			print("Salto normal")
 			jump.offset_transform_scale = Vector2(1,1)

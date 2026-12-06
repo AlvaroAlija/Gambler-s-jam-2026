@@ -68,7 +68,7 @@ _data = {
 &"move": SubResource("Animation_53jya")
 }
 
-[node name="moving_platform_1" type="CharacterBody2D" unique_id=1304411473]
+[node name="moving_platform_1" type="CharacterBody2D" unique_id=1304411473 groups=["platforms"]]
 script = ExtResource("1_hsxf1")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1426960618]

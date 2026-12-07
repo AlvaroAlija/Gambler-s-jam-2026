@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ds8piksn7wgvb" path="res://assets/pixil-layer-Background Copy.png" id="3_mp0mx"]
 [ext_resource type="Texture2D" uid="uid://bjfweds7seifw" path="res://assets/pixilart-sprite (16).png" id="4_7ggd4"]
 [ext_resource type="Texture2D" uid="uid://7l4y2pu4gl2g" path="res://assets/pixilart-sprite (17).png" id="5_7ggd4"]
+[ext_resource type="Texture2D" uid="uid://cucu8g84pldrf" path="res://assets/pixil-frame-5.png" id="6_gkdjp"]
 
 [sub_resource type="Curve" id="Curve_j1fpl"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.49122804), 0.0, 0.0, 0, 0]
@@ -268,3 +269,9 @@ animation = &"top_left"
 autoplay = "idle"
 frame = 6
 frame_progress = 1.0
+
+[node name="PixilFrame5" type="Sprite2D" parent="CanvasLayer" unique_id=195896764]
+texture_filter = 1
+position = Vector2(1057, 554)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_gkdjp")

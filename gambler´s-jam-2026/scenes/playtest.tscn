@@ -4,11 +4,15 @@
 [ext_resource type="PackedScene" uid="uid://x7xd7okgp8gw" path="res://scenes/playtest_level.tscn" id="2_dx2l5"]
 [ext_resource type="PackedScene" uid="uid://cws7qosyqyh4k" path="res://scenes/moving_platform_1.tscn" id="4_2wbsa"]
 [ext_resource type="PackedScene" uid="uid://le7vlq21yqmd" path="res://scenes/enemy_11.tscn" id="4_k6idk"]
+[ext_resource type="PackedScene" uid="uid://cou7yvp0igc7r" path="res://scenes/spikes.tscn" id="5_2wbsa"]
 
 [node name="playtest" type="Node2D" unique_id=1832967372]
 
 [node name="playtest_level" parent="." unique_id=129655081 instance=ExtResource("2_dx2l5")]
 position = Vector2(-163, 534)
+
+[node name="playtest_level2" parent="." unique_id=910667350 instance=ExtResource("2_dx2l5")]
+position = Vector2(2694, 538)
 
 [node name="enemy_11" parent="." unique_id=1555147275 node_paths=PackedStringArray("player") instance=ExtResource("4_k6idk")]
 position = Vector2(479, 52)
@@ -25,4 +29,7 @@ zoom = Vector2(0.5, 0.5)
 position_smoothing_enabled = true
 
 [node name="moving_platform_1" parent="." unique_id=1304411473 instance=ExtResource("4_2wbsa")]
-position = Vector2(786, 245)
+position = Vector2(1207, 354)
+
+[node name="spikes" parent="." unique_id=175410985 instance=ExtResource("5_2wbsa")]
+position = Vector2(2801, 482)

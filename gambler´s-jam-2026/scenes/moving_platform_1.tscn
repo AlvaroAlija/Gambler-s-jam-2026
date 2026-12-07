@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ukwbx8sgm6mh" path="res://moving_platform_1.gd" id="1_hsxf1"]
 [ext_resource type="Texture2D" uid="uid://bc8nuksslx085" path="res://icon.svg" id="2_a6gub"]
+[ext_resource type="PackedScene" uid="uid://cou7yvp0igc7r" path="res://scenes/spikes.tscn" id="3_a6gub"]
 
 [sub_resource type="Animation" id="Animation_l4hpl"]
 length = 0.001
@@ -61,3 +62,7 @@ texture = ExtResource("2_a6gub")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="platform" unique_id=1798694477]
 shape = SubResource("RectangleShape2D_j1fpl")
+
+[node name="spikes" parent="platform" unique_id=175410985 instance=ExtResource("3_a6gub")]
+position = Vector2(90, 88)
+rotation = -3.1415925

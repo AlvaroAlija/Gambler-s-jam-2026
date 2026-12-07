@@ -438,7 +438,7 @@ sources/1 = SubResource("TileSetAtlasSource_82gxd")
 libraries/ = SubResource("AnimationLibrary_kugjt")
 autoplay = &"Platform2"
 
-[node name="platform" type="AnimatableBody2D" parent="." unique_id=466208040 groups=["platforms"]]
+[node name="platform" type="AnimatableBody2D" parent="." unique_id=466208040]
 script = ExtResource("1_cyqip")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="platform" unique_id=1798694477]

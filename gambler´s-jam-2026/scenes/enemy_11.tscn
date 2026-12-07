@@ -175,7 +175,7 @@ script = ExtResource("1_ypu6k")
 offset_top = -2.0
 offset_right = 1151.0
 offset_bottom = 248.0
-color = Color(0.3328807, 0.33288068, 0.33288068, 0.8666667)
+color = Color(0.27058825, 0.2901961, 0.6117647, 0.47058824)
 
 [node name="enemy_spawn" type="Label" parent="CanvasLayer" unique_id=457307790]
 offset_left = 21.0

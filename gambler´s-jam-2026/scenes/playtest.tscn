@@ -589,6 +589,7 @@ region_rect = Rect2(640, 280, 320, 39)
 [node name="Parallax2D4" type="Parallax2D" parent="background" unique_id=369906679]
 scroll_offset = Vector2(-1682, 492)
 repeat_size = Vector2(4785.75, 0)
+autoscroll = Vector2(100, 0)
 repeat_times = 4
 
 [node name="Background" type="Sprite2D" parent="background/Parallax2D4" unique_id=1481280618]
@@ -602,6 +603,7 @@ region_rect = Rect2(0, 239, 320, 51)
 [node name="Parallax2D5" type="Parallax2D" parent="background" unique_id=1143701705]
 scroll_offset = Vector2(-1672, 614)
 repeat_size = Vector2(4785.75, 0)
+autoscroll = Vector2(250, 0)
 repeat_times = 4
 
 [node name="Background" type="Sprite2D" parent="background/Parallax2D5" unique_id=1124661985]

@@ -13,6 +13,7 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.0869565), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_5d614"]
+offsets = PackedFloat32Array(0.3647541, 0.99590164)
 colors = PackedColorArray(0.7058824, 0, 0, 1, 1, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gkdjp"]
@@ -215,6 +216,7 @@ text = "GRAVITY"
 
 [node name="top_right" type="CPUParticles2D" parent="CanvasLayer" unique_id=772037492]
 position = Vector2(723, 83)
+emitting = false
 amount = 50
 lifetime = 0.51
 preprocess = 0.75
@@ -230,6 +232,7 @@ color_ramp = SubResource("Gradient_5d614")
 
 [node name="top_left" type="CPUParticles2D" parent="CanvasLayer" unique_id=1635417317]
 position = Vector2(415, 83)
+emitting = false
 amount = 50
 lifetime = 0.51
 preprocess = 0.75
@@ -264,10 +267,8 @@ texture_filter = 1
 position = Vector2(559.00006, 429)
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_j1fpl")
-animation = &"top_left"
+animation = &"top_right"
 autoplay = "idle"
-frame = 6
-frame_progress = 1.0
 
 [node name="PixilFrame5" type="Sprite2D" parent="CanvasLayer" unique_id=195896764]
 texture_filter = 1

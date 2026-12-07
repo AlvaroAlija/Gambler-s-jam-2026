@@ -9,11 +9,11 @@
 [ext_resource type="Texture2D" uid="uid://dvbbmccdi7jcq" path="res://assets/pixil-frame-6.png" id="7_6per7"]
 
 [sub_resource type="Curve" id="Curve_j1fpl"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.49122804), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.0869565), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_5d614"]
-colors = PackedColorArray(0, 0, 1, 1, 1, 1, 1, 1)
+colors = PackedColorArray(0.7058824, 0, 0, 1, 1, 1, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gkdjp"]
 atlas = ExtResource("4_7ggd4")
@@ -214,8 +214,7 @@ theme = ExtResource("2_xgjik")
 text = "GRAVITY"
 
 [node name="top_right" type="CPUParticles2D" parent="CanvasLayer" unique_id=772037492]
-position = Vector2(723, 96)
-emitting = false
+position = Vector2(723, 83)
 amount = 50
 lifetime = 0.51
 preprocess = 0.75
@@ -224,14 +223,13 @@ spread = 180.0
 gravity = Vector2(0, 100)
 initial_velocity_min = 102.76
 initial_velocity_max = 123.76
-scale_amount_min = 3.0
-scale_amount_max = 7.0
+scale_amount_min = 15.0
+scale_amount_max = 20.0
 scale_amount_curve = SubResource("Curve_j1fpl")
 color_ramp = SubResource("Gradient_5d614")
 
-[node name="top_left" type="CPUParticles2D" parent="CanvasLayer" unique_id=2010418005]
-position = Vector2(413, 96)
-emitting = false
+[node name="top_left" type="CPUParticles2D" parent="CanvasLayer" unique_id=1635417317]
+position = Vector2(415, 83)
 amount = 50
 lifetime = 0.51
 preprocess = 0.75
@@ -240,8 +238,8 @@ spread = 180.0
 gravity = Vector2(0, 100)
 initial_velocity_min = 102.76
 initial_velocity_max = 123.76
-scale_amount_min = 3.0
-scale_amount_max = 7.0
+scale_amount_min = 15.0
+scale_amount_max = 20.0
 scale_amount_curve = SubResource("Curve_j1fpl")
 color_ramp = SubResource("Gradient_5d614")
 

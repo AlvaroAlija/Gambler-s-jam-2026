@@ -6,18 +6,19 @@
 [ext_resource type="Texture2D" uid="uid://bm3mqw4qnlyjl" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/tilemap_new_softy_sand.png" id="4_53jya"]
 
 [sub_resource type="Animation" id="Animation_l4hpl"]
-length = 0.001
+length = 5.0
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
 tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
+tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [Vector2(0, 0), Vector2(993, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_53jya"]
@@ -438,7 +439,7 @@ sources/1 = SubResource("TileSetAtlasSource_82gxd")
 root_node = NodePath("../platform")
 callback_mode_process = 0
 libraries/ = SubResource("AnimationLibrary_wtwhx")
-autoplay = &"move"
+autoplay = &"RESET"
 
 [node name="platform" type="AnimatableBody2D" parent="." unique_id=466208040]
 script = ExtResource("1_hsxf1")

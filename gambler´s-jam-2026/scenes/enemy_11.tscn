@@ -173,7 +173,7 @@ script = ExtResource("1_ypu6k")
 offset_top = -2.0
 offset_right = 1151.0
 offset_bottom = 248.0
-color = Color(0.21176471, 0.21176471, 0.21176471, 0.8666667)
+color = Color(0.3328807, 0.33288068, 0.33288068, 0.8666667)
 
 [node name="enemy_spawn" type="Label" parent="CanvasLayer" unique_id=457307790]
 offset_left = 21.0
@@ -244,7 +244,7 @@ scale_amount_curve = SubResource("Curve_j1fpl")
 color_ramp = SubResource("Gradient_5d614")
 
 [node name="Node2D" type="Node2D" parent="CanvasLayer" unique_id=132620201]
-position = Vector2(284, -28)
+position = Vector2(284, -39)
 scale = Vector2(0.52, 0.52)
 
 [node name="PixilLayerBackgroundCopy" type="Sprite2D" parent="CanvasLayer/Node2D" unique_id=66360041]

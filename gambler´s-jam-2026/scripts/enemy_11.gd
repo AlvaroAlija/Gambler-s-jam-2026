@@ -89,7 +89,7 @@ func _activate_state(state: State):
 		State.JUMP_FORCE:
 			print("Salto al 11")
 			jump.offset_transform_scale = Vector2(1.5,1.5)
-			player.JUMP_VELOCITY = -800
+			player.JUMP_VELOCITY = -400
 
 func _deactivate_state(state: State):
 	match state:
@@ -101,7 +101,7 @@ func _deactivate_state(state: State):
 			print("Spawn normal")
 			top_left.emitting = false
 			enemy_spawn.offset_transform_scale = Vector2(1,1)
-			var spawners: Array = get_tree().get_nodes_in_group("enemy_spawn")
+			var spawners: Array = get_tree().get_nodes_in_group("enemy_spawner")
 			
 			for spawner in spawners:
 				spawner.interval = 5
@@ -116,7 +116,7 @@ func _deactivate_state(state: State):
 		State.JUMP_FORCE:
 			print("Salto normal")
 			jump.offset_transform_scale = Vector2(1,1)
-			player.JUMP_VELOCITY = -600
+			player.JUMP_VELOCITY = -800
 func _physics_process(delta: float) -> void:
 	if player == null:
 		return

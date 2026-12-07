@@ -44,7 +44,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
-size = Vector2(496, 71)
+size = Vector2(489, 71)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wtwhx"]
 texture = ExtResource("3_l4hpl")
@@ -444,7 +444,7 @@ autoplay = &"move"
 script = ExtResource("1_hsxf1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="platform" unique_id=1798694477]
-position = Vector2(-4, -11)
+position = Vector2(-0.5, -11)
 shape = SubResource("RectangleShape2D_j1fpl")
 
 [node name="spikes" parent="platform" unique_id=175410985 instance=ExtResource("3_a6gub")]

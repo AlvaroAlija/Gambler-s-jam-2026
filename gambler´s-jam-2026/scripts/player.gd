@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 
 @export var SPEED = 500.0
-@export var JUMP_VELOCITY = -600.0
+@export var JUMP_VELOCITY = -800.0
 
 @export var gravity_scale:= 1
 

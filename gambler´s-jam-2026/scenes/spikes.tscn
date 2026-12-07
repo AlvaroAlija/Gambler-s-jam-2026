@@ -1,21 +1,68 @@
 [gd_scene format=3 uid="uid://cou7yvp0igc7r"]
 
-[ext_resource type="Texture2D" uid="uid://bc8nuksslx085" path="res://icon.svg" id="1_5pg7g"]
 [ext_resource type="Script" uid="uid://2pkpa65gp7lt" path="res://scripts/spikes.gd" id="1_xbcdo"]
+[ext_resource type="Texture2D" uid="uid://cmuoxpwigg8ys" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/trap_spike.png" id="2_xbcdo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
-size = Vector2(315.5, 81.5)
+size = Vector2(304.5, 55.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bflj7"]
+atlas = ExtResource("2_xbcdo")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kd5gq"]
+atlas = ExtResource("2_xbcdo")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vi4p"]
+atlas = ExtResource("2_xbcdo")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w4mxr"]
+atlas = ExtResource("2_xbcdo")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j1fpl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bflj7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kd5gq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vi4p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w4mxr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="spikes" type="Area2D" unique_id=175410985]
 script = ExtResource("1_xbcdo")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1579812405]
-position = Vector2(95.49999, 18.000004)
-scale = Vector2(2.5703125, 0.71874994)
-texture = ExtResource("1_5pg7g")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=28175897]
-position = Vector2(96.25, 21.75)
+position = Vector2(90.75, 34.75)
 shape = SubResource("RectangleShape2D_j1fpl")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=490715022]
+texture_filter = 1
+position = Vector2(9.999999, -17.999998)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_j1fpl")
+autoplay = "default"
+frame_progress = 0.7561461
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=852761951]
+texture_filter = 1
+position = Vector2(172.99998, -18)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_j1fpl")
+autoplay = "default"
+frame_progress = 0.79467785
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

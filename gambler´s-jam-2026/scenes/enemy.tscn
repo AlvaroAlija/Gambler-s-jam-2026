@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c1panfsji52cq"]
+
+[ext_resource type="Texture2D" uid="uid://dktv3tlxu7iq4" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/character_enemy_sandbug_walk.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://v8k8e7qe6buu" path="res://scripts/enemy.gd" id="1_md0e3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md0e3"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ra3w"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5uy6h"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c4w8v"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j1fpl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md0e3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ra3w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5uy6h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c4w8v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5d614"]
+radius = 21.0
+height = 88.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
+size = Vector2(76, 31)
+
+[node name="enemy" type="CharacterBody2D" unique_id=1466204883]
+script = ExtResource("1_md0e3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=279630781]
+texture_filter = 1
+position = Vector2(0, -98.99999)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_j1fpl")
+frame_progress = 0.21564962
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1416995889]
+position = Vector2(0, -99)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=702236577]
+position = Vector2(3, 92)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_5d614")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=964462635]
+position = Vector2(2, -4.5)
+shape = SubResource("RectangleShape2D_j1fpl")

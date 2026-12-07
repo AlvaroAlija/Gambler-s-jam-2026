@@ -4,14 +4,17 @@ extends Node2D
 @export var change_interval:= 5.0
 @onready var label:= $Label
 
-@onready var enemy_spawn: Label = $CanvasLayer/HBoxContainer/enemy_spawn
-@onready var jump: Label = $CanvasLayer/HBoxContainer/jump
-@onready var platforms: Label = $CanvasLayer/HBoxContainer/platforms
-@onready var gravity: Label = $CanvasLayer/HBoxContainer/gravity
+@onready var enemy_spawn: Label = $CanvasLayer/enemy_spawn
+@onready var jump: Label = $CanvasLayer/jump
+@onready var platforms: Label = $CanvasLayer/platforms
+@onready var gravity: Label = $CanvasLayer/gravity
 
 @onready var animated_sprite:= $CanvasLayer/Node2D/AnimatedSprite2D
 
 @onready var top_right: CPUParticles2D = $CanvasLayer/top_right
+@onready var top_left: CPUParticles2D = $CanvasLayer/top_left
+
+
 
 enum State {
 	GRAVITY,
@@ -66,6 +69,10 @@ func _activate_state(state: State):
 		State.ENEMY_SPAWN:
 			print("Spawn al 11")
 			enemy_spawn.offset_transform_scale = Vector2(1.5,1.5)
+			animated_sprite.play("top_left")
+			await animated_sprite.animation_finished
+			top_left.emitting = true
+			animated_sprite.play("idle")
 		State.PLATFORMS_SPEED:
 			print("Plataformas al 11")
 			platforms.offset_transform_scale = Vector2(1.5, 1.5)
@@ -87,6 +94,7 @@ func _deactivate_state(state: State):
 			gravity.offset_transform_scale = Vector2(1,1)
 		State.ENEMY_SPAWN:
 			print("Spawn normal")
+			top_left.emitting = false
 			enemy_spawn.offset_transform_scale = Vector2(1,1)
 		State.PLATFORMS_SPEED:
 			print("Plataformas normales")

@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cjjxdbfkokb4j" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/tilemap.png" id="6_1qo55"]
 [ext_resource type="Texture2D" uid="uid://bm3mqw4qnlyjl" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/tilemap_new_softy_sand.png" id="7_2rbut"]
 [ext_resource type="Texture2D" uid="uid://byxt3naxs855m" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/vegetation_grass_rock_trunk.png" id="8_xcm0r"]
+[ext_resource type="Texture2D" uid="uid://1ah0ye1864t6" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/background.png" id="10_xcm0r"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yavf8"]
 texture = ExtResource("6_1qo55")
@@ -527,6 +528,17 @@ sources/2 = SubResource("TileSetAtlasSource_3psw0")
 sources/5 = SubResource("TileSetAtlasSource_57vmc")
 
 [node name="playtest" type="Node2D" unique_id=1832967372]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1650197519]
+repeat_size = Vector2(3000, 0)
+repeat_times = 4
+
+[node name="Background" type="Sprite2D" parent="Parallax2D" unique_id=2056609031]
+position = Vector2(616, 582.4999)
+scale = Vector2(15, 29.9162)
+texture = ExtResource("10_xcm0r")
+region_enabled = true
+region_rect = Rect2(0, 0, 319.16455, 179.78293)
 
 [node name="enemy_11" parent="." unique_id=1555147275 node_paths=PackedStringArray("player") instance=ExtResource("4_k6idk")]
 position = Vector2(479, 52)

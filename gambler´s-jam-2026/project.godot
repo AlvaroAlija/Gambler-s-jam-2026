@@ -24,6 +24,8 @@ window/stretch/aspect="expand"
 
 platforms=""
 player=""
+enemy=""
+enemy_spawner=""
 
 [input]
 

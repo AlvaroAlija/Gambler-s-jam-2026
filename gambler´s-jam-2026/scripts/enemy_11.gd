@@ -68,6 +68,11 @@ func _activate_state(state: State):
 			animated_sprite.play("idle")
 		State.ENEMY_SPAWN:
 			print("Spawn al 11")
+
+			var spawners: Array = get_tree().get_nodes_in_group("enemy_spawner")
+			print(spawners.size())
+			for spawner in spawners:
+				spawner.interval = 1
 			enemy_spawn.offset_transform_scale = Vector2(1.5,1.5)
 			animated_sprite.play("top_left")
 			await animated_sprite.animation_finished
@@ -96,6 +101,10 @@ func _deactivate_state(state: State):
 			print("Spawn normal")
 			top_left.emitting = false
 			enemy_spawn.offset_transform_scale = Vector2(1,1)
+			var spawners: Array = get_tree().get_nodes_in_group("enemy_spawn")
+			
+			for spawner in spawners:
+				spawner.interval = 5
 		State.PLATFORMS_SPEED:
 			print("Plataformas normales")
 			platforms.offset_transform_scale = Vector2(1,1)

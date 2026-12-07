@@ -19,11 +19,22 @@ func _physics_process(delta: float) -> void:
 
 	velocity.x = direction * SPEED
 	
-	if velocity.x < 0:
+	if velocity.x < 200:
 		$AnimatedSprite2D.flip_h = true
-	elif velocity.x > 0:
+	elif velocity.x > 200:
 		$AnimatedSprite2D.flip_h = false
 
 
 
 	move_and_slide()
+
+func die():
+	$CollisionShape2D.set_deferred("disabled", true)
+	$Area2D/CollisionShape2D.set_deferred("disabled", true)
+	$AnimatedSprite2D.play("die")
+	await $AnimatedSprite2D.animation_finished
+	queue_free()
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.die()

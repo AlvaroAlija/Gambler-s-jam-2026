@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dktv3tlxu7iq4" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/character_enemy_sandbug_walk.png" id="1_7p1mj"]
 [ext_resource type="Script" uid="uid://v8k8e7qe6buu" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="Texture2D" uid="uid://b8kfwa83wa21k" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/character_enemy_sandbug_death.png" id="3_4ra3w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_md0e3"]
 atlas = ExtResource("1_7p1mj")
@@ -17,6 +18,22 @@ region = Rect2(96, 0, 48, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c4w8v"]
 atlas = ExtResource("1_7p1mj")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xwavj"]
+atlas = ExtResource("3_4ra3w")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nenq2"]
+atlas = ExtResource("3_4ra3w")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_md484"]
+atlas = ExtResource("3_4ra3w")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipns3"]
+atlas = ExtResource("3_4ra3w")
 region = Rect2(144, 0, 48, 48)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j1fpl"]
@@ -37,16 +54,32 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xwavj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nenq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_md484")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ipns3")
+}],
+"loop": 0,
+"name": &"die",
+"speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5d614"]
-radius = 21.0
-height = 88.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xcm0r"]
+size = Vector2(38, 102)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
-size = Vector2(76, 31)
+size = Vector2(92, 43)
 
-[node name="enemy" type="CharacterBody2D" unique_id=1466204883]
+[node name="enemy" type="CharacterBody2D" unique_id=1466204883 groups=["enemy"]]
 script = ExtResource("1_md0e3")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=279630781]
@@ -54,16 +87,18 @@ texture_filter = 1
 position = Vector2(0, -98.99999)
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_j1fpl")
-frame_progress = 0.21564962
+autoplay = "default"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1416995889]
 position = Vector2(0, -99)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=702236577]
-position = Vector2(3, 92)
+position = Vector2(2.9999995, 95)
 rotation = 1.5707964
-shape = SubResource("CapsuleShape2D_5d614")
+shape = SubResource("RectangleShape2D_xcm0r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=964462635]
-position = Vector2(2, -4.5)
+position = Vector2(3, -6.5)
 shape = SubResource("RectangleShape2D_j1fpl")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

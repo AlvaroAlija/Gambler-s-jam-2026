@@ -9,6 +9,9 @@ extends Node2D
 @onready var platforms: Label = $CanvasLayer/HBoxContainer/platforms
 @onready var gravity: Label = $CanvasLayer/HBoxContainer/gravity
 
+@onready var animated_sprite:= $CanvasLayer/Node2D/AnimatedSprite2D
+
+@onready var top_right: CPUParticles2D = $CanvasLayer/top_right
 
 enum State {
 	GRAVITY,
@@ -21,6 +24,10 @@ var current_state: State
 var timer:= 0.0
 
 func _ready():
+	if player == null:
+		push_error("Player no está asignado al controlador")
+		return
+
 	randomize()
 	_change_state()
 
@@ -52,6 +59,10 @@ func _activate_state(state: State):
 		State.GRAVITY:
 			print("Gravedad al 11")
 			gravity.offset_transform_scale = Vector2(1.5,1.5)
+			animated_sprite.play("top_right")
+			await animated_sprite.animation_finished
+			top_right.emitting=true
+			animated_sprite.play("idle")
 		State.ENEMY_SPAWN:
 			print("Spawn al 11")
 			enemy_spawn.offset_transform_scale = Vector2(1.5,1.5)
@@ -72,6 +83,7 @@ func _deactivate_state(state: State):
 	match state:
 		State.GRAVITY:
 			print("Gravedad normal")
+			top_right.emitting=false
 			gravity.offset_transform_scale = Vector2(1,1)
 		State.ENEMY_SPAWN:
 			print("Spawn normal")
@@ -89,5 +101,8 @@ func _deactivate_state(state: State):
 			jump.offset_transform_scale = Vector2(1,1)
 			player.JUMP_VELOCITY = -600
 func _physics_process(delta: float) -> void:
+	if player == null:
+		return
+
 	if current_state == State.GRAVITY:
 		player.velocity.y = -200

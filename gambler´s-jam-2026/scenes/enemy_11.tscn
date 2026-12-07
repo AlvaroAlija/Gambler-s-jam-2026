@@ -2,6 +2,112 @@
 
 [ext_resource type="Script" uid="uid://d1grwwffnky2m" path="res://scripts/enemy_11.gd" id="1_ypu6k"]
 [ext_resource type="Theme" uid="uid://ck7x0j37cejgn" path="res://new_theme.tres" id="2_xgjik"]
+[ext_resource type="Texture2D" uid="uid://ds8piksn7wgvb" path="res://assets/pixil-layer-Background Copy.png" id="3_mp0mx"]
+[ext_resource type="Texture2D" uid="uid://bjfweds7seifw" path="res://assets/pixilart-sprite (16).png" id="4_7ggd4"]
+
+[sub_resource type="Curve" id="Curve_j1fpl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.49122804), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_5d614"]
+colors = PackedColorArray(0, 0, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gkdjp"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(1024, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6per7"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(1152, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqxao"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(1280, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eojbb"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(1408, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7yqsa"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2f5vi"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4p1fb"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0axy"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6frn0"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(512, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fp61q"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(640, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7oity"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(768, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85kbk"]
+atlas = ExtResource("4_7ggd4")
+region = Rect2(896, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j1fpl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gkdjp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6per7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iqxao")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eojbb")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7yqsa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2f5vi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4p1fb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0axy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6frn0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fp61q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7oity")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85kbk")
+}],
+"loop": 0,
+"name": &"top_right",
+"speed": 6.0
+}]
 
 [node name="enemy_11" type="Node2D" unique_id=1555147275]
 script = ExtResource("1_ypu6k")
@@ -9,15 +115,16 @@ script = ExtResource("1_ypu6k")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=226614094]
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1295902936]
+offset_top = 252.0
 offset_right = 1151.0
-offset_bottom = 183.0
+offset_bottom = 335.0
 color = Color(0.21176471, 0.21176471, 0.21176471, 0.8666667)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1388558607]
-offset_left = 14.0
-offset_top = 64.0
-offset_right = 1145.0
-offset_bottom = 127.0
+offset_left = 13.0
+offset_top = 259.0
+offset_right = 1144.0
+offset_bottom = 322.0
 theme_override_constants/separation = 64
 
 [node name="enemy_spawn" type="Label" parent="CanvasLayer/HBoxContainer" unique_id=457307790]
@@ -43,3 +150,43 @@ layout_mode = 2
 offset_transform_enabled = true
 theme = ExtResource("2_xgjik")
 text = "GRAVITY"
+
+[node name="top_right" type="CPUParticles2D" parent="CanvasLayer" unique_id=772037492]
+position = Vector2(723, 96)
+emitting = false
+amount = 50
+lifetime = 0.51
+preprocess = 0.75
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 102.76
+initial_velocity_max = 123.76
+scale_amount_min = 3.0
+scale_amount_max = 7.0
+scale_amount_curve = SubResource("Curve_j1fpl")
+color_ramp = SubResource("Gradient_5d614")
+
+[node name="Node2D" type="Node2D" parent="CanvasLayer" unique_id=132620201]
+position = Vector2(284, -28)
+scale = Vector2(0.52, 0.52)
+
+[node name="PixilLayerBackgroundCopy" type="Sprite2D" parent="CanvasLayer/Node2D" unique_id=66360041]
+texture_filter = 1
+position = Vector2(-207.00002, 430)
+scale = Vector2(6, 6)
+texture = ExtResource("3_mp0mx")
+
+[node name="PixilLayerBackgroundCopy2" type="Sprite2D" parent="CanvasLayer/Node2D" unique_id=208911830]
+texture_filter = 1
+position = Vector2(1325, 429)
+scale = Vector2(6, 6)
+texture = ExtResource("3_mp0mx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CanvasLayer/Node2D" unique_id=1993408384]
+texture_filter = 1
+position = Vector2(559.00006, 429)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_j1fpl")
+animation = &"idle"
+autoplay = "idle"

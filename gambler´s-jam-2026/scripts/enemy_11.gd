@@ -92,7 +92,7 @@ func _activate_state(state: State):
 			var platforms: Array = get_tree().get_nodes_in_group("platforms")
 
 			for platform in platforms:
-				platform.get_node("AnimationPlayer").speed_scale = 5.0
+				platform.get_node("AnimationPlayer").speed_scale = 4.0
 		State.FRICTION:
 			print("Salto al 11")
 			animated_sprite.play("down_l")

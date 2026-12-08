@@ -5,7 +5,7 @@ extends Node2D
 @onready var label:= $Label
 
 @onready var enemy_spawn: Label = $CanvasLayer/enemy_spawn
-@onready var jump: Label = $CanvasLayer/jump
+@onready var friction: Label = $CanvasLayer/friction
 @onready var platforms: Label = $CanvasLayer/platforms
 @onready var gravity: Label = $CanvasLayer/gravity
 
@@ -21,7 +21,7 @@ extends Node2D
 enum State {
 	GRAVITY,
 	ENEMY_SPAWN,
-	JUMP_FORCE,
+	FRICTION,
 	PLATFORMS_SPEED
 }
 
@@ -70,15 +70,17 @@ func _activate_state(state: State):
 			animated_sprite.play("idle")
 		State.ENEMY_SPAWN:
 			print("Spawn al 11")
+			var spawners: Array = get_tree().get_nodes_in_group("enemy_spawner")
+			print("Spawners encontrados: ", spawners.size())
+			for spawner in spawners:
+				spawner.interval = 1.0
+				spawner.timer = min(spawner.timer, 1.0)
+			enemy_spawn.offset_transform_scale = Vector2(1.5, 1.5)
+
 			animated_sprite.play("top_left")
 			await animated_sprite.animation_finished
 			top_left.emitting = true
 			animated_sprite.play("idle")
-			var spawners: Array = get_tree().get_nodes_in_group("enemy_spawner")
-			print(spawners.size())
-			for spawner in spawners:
-				spawner.interval = 1
-			enemy_spawn.offset_transform_scale = Vector2(1.5,1.5)
 		State.PLATFORMS_SPEED:
 			print("Plataformas al 11")
 			animated_sprite.play("down_r")
@@ -91,14 +93,16 @@ func _activate_state(state: State):
 
 			for platform in platforms:
 				platform.get_node("AnimationPlayer").speed_scale = 5.0
-		State.JUMP_FORCE:
+		State.FRICTION:
 			print("Salto al 11")
 			animated_sprite.play("down_l")
 			await animated_sprite.animation_finished
 			down_l.emitting = true
 			animated_sprite.play("idle")
-			jump.offset_transform_scale = Vector2(1.5,1.5)
-			player.JUMP_VELOCITY = -400
+			friction.offset_transform_scale = Vector2(1.5,1.5)
+			player.friction = 5
+			player.acceleration = 1500
+			player.particles = true
 
 func _deactivate_state(state: State):
 	match state:
@@ -123,11 +127,13 @@ func _deactivate_state(state: State):
 
 			for platform in platforms:
 				platform.get_node("AnimationPlayer").speed_scale = 1
-		State.JUMP_FORCE:
+		State.FRICTION:
 			print("Salto normal")
 			down_l.emitting = false
-			jump.offset_transform_scale = Vector2(1,1)
-			player.JUMP_VELOCITY = -800
+			friction.offset_transform_scale = Vector2(1,1)
+			player.friction = 5000
+			player.acceleration = 2500
+			player.particles = false
 func _physics_process(delta: float) -> void:
 	if player == null:
 		return

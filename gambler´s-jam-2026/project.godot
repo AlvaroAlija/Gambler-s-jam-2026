@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="gambler´s jam 2026"
+run/main_scene="uid://bheamaq6y45lf"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://4rfoeidxrybx"
 
 [display]
 

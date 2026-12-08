@@ -3,6 +3,14 @@
 [ext_resource type="Texture2D" uid="uid://bc8nuksslx085" path="res://icon.svg" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cyvnqn6nnwywf" path="res://scripts/player.gd" id="1_g2els"]
 
+[sub_resource type="Curve" id="Curve_j1fpl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.010869622), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_g2els"]
+offsets = PackedFloat32Array(0, 0.984127)
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 0, 1)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
 size = Vector2(116, 196)
 
@@ -11,6 +19,20 @@ size = Vector2(80, 12)
 
 [node name="player" type="CharacterBody2D" unique_id=1280178743 groups=["player"]]
 script = ExtResource("1_g2els")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1895448636]
+position = Vector2(0, 94)
+emitting = false
+amount = 35
+lifetime = 0.62
+spread = 67.77
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 115.0
+scale_amount_min = 15.0
+scale_amount_max = 20.0
+scale_amount_curve = SubResource("Curve_j1fpl")
+color_ramp = SubResource("Gradient_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2097802645]
 shape = SubResource("RectangleShape2D_j1fpl")

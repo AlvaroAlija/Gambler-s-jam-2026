@@ -1,5 +1,61 @@
 [gd_scene format=3 uid="uid://bo5icqmjufybb"]
 
-[node name="bird" type="Node2D" unique_id=1353294368]
+[ext_resource type="Script" uid="uid://b3i75tiwpllgb" path="res://scripts/bird.gd" id="1_3po83"]
+[ext_resource type="Texture2D" uid="uid://wbaf4he6pnpx" path="res://assets/pixilart-sprite (20).png" id="1_kqhkv"]
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1366449489]
+[sub_resource type="AtlasTexture" id="AtlasTexture_3po83"]
+atlas = ExtResource("1_kqhkv")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hq4t0"]
+atlas = ExtResource("1_kqhkv")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j1fpl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3po83")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hq4t0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5d614"]
+radius = 2.7777781
+height = 19.333334
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
+size = Vector2(126, 11)
+
+[node name="bird" type="CharacterBody2D" unique_id=894116472]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_3po83")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1006398712]
+texture_filter = 1
+position = Vector2(0, -3)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_j1fpl")
+autoplay = "default"
+frame_progress = 0.4618586
+
+[node name="Area2D" type="Area2D" parent="." unique_id=188554058]
+scale = Vector2(3, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=43445123]
+position = Vector2(1.3333334, 1.666667)
+rotation = 1.5707964
+scale = Vector2(3, 3)
+shape = SubResource("CapsuleShape2D_5d614")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=160915690]
+position = Vector2(7, -19)
+shape = SubResource("RectangleShape2D_j1fpl")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

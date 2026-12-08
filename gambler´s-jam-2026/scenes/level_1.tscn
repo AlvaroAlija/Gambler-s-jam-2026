@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://bqdfphpk4td6k" path="res://scripts/fall_death.gd" id="13_x2fux"]
 [ext_resource type="PackedScene" uid="uid://c6ib1myfyrpd7" path="res://scenes/platform_1_2.tscn" id="14_2aecg"]
 [ext_resource type="PackedScene" uid="uid://blkw4dtu6cc1p" path="res://scenes/platform_2_1.tscn" id="15_6dial"]
+[ext_resource type="PackedScene" uid="uid://cat7lv5dyikuy" path="res://scenes/bird_spawn_area.tscn" id="16_7nomh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yavf8"]
 texture = ExtResource("10_tr1x6")
@@ -656,10 +657,10 @@ position = Vector2(17034, 240)
 enemy = ExtResource("4_7nomh")
 
 [node name="player" parent="." unique_id=1280178743 instance=ExtResource("5_1s4pk")]
-position = Vector2(10075, -191)
+position = Vector2(615, 442)
 
 [node name="camera offset" type="Node2D" parent="player" unique_id=1386963108]
-position = Vector2(3, -225)
+position = Vector2(3, -322)
 
 [node name="Camera2D" type="Camera2D" parent="player/camera offset" unique_id=1323586090]
 zoom = Vector2(0.3, 0.3)
@@ -759,6 +760,11 @@ script = ExtResource("13_x2fux")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="fall_death" unique_id=1419923939]
 position = Vector2(-2, 0)
 shape = SubResource("WorldBoundaryShape2D_5d614")
+
+[node name="bird_spawn_area" parent="." unique_id=2052272656 node_paths=PackedStringArray("target") instance=ExtResource("16_7nomh")]
+position = Vector2(3414, 710)
+spawn_count = 5
+target = NodePath("../player")
 
 [node name="platform_2_1" parent="." unique_id=2033072082 instance=ExtResource("15_6dial")]
 position = Vector2(15067, -492)

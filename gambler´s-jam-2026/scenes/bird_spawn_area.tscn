@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cat7lv5dyikuy"]
+
+[ext_resource type="Script" uid="uid://d0i6ray3p15d7" path="res://scripts/bird_spawn_area.gd" id="1_vfrq4"]
+[ext_resource type="PackedScene" uid="uid://bo5icqmjufybb" path="res://scenes/bird.tscn" id="2_2n152"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
+size = Vector2(605, 1348)
+
+[node name="bird_spawn_area" type="Area2D" unique_id=2052272656]
+script = ExtResource("1_vfrq4")
+bird = ExtResource("2_2n152")
+spawn_count = null
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1257833657]
+position = Vector2(293, -674)
+shape = SubResource("RectangleShape2D_j1fpl")

@@ -16,6 +16,8 @@ extends Node2D
 @onready var down_l: CPUParticles2D = $CanvasLayer/down_l
 @onready var down_r: CPUParticles2D = $CanvasLayer/down_r
 
+@onready var bird_spawn_area: Area2D = $"../bird_spawn_area"
+
 
 
 enum State {
@@ -70,6 +72,7 @@ func _activate_state(state: State):
 			animated_sprite.play("idle")
 		State.ENEMY_SPAWN:
 			print("Spawn al 11")
+			bird_spawn_area.spawn()
 			var spawners: Array = get_tree().get_nodes_in_group("enemy_spawner")
 			print("Spawners encontrados: ", spawners.size())
 			for spawner in spawners:

@@ -4,17 +4,70 @@
 [ext_resource type="Theme" uid="uid://ck7x0j37cejgn" path="res://new_theme.tres" id="2_xgjik"]
 [ext_resource type="Texture2D" uid="uid://ds8piksn7wgvb" path="res://assets/pixil-layer-Background Copy.png" id="3_mp0mx"]
 [ext_resource type="Texture2D" uid="uid://bjfweds7seifw" path="res://assets/pixilart-sprite (16).png" id="4_7ggd4"]
+[ext_resource type="Texture2D" uid="uid://8e2ghxshvnex" path="res://assets/pixilart-sprite (18).png" id="4_iqxao"]
 [ext_resource type="Texture2D" uid="uid://7l4y2pu4gl2g" path="res://assets/pixilart-sprite (17).png" id="5_7ggd4"]
 [ext_resource type="Texture2D" uid="uid://cucu8g84pldrf" path="res://assets/pixil-frame-5.png" id="6_gkdjp"]
 [ext_resource type="Texture2D" uid="uid://dvbbmccdi7jcq" path="res://assets/pixil-frame-6.png" id="7_6per7"]
 
-[sub_resource type="Curve" id="Curve_j1fpl"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.0869565), 0.0, 0.0, 0, 0]
-point_count = 2
+[sub_resource type="AtlasTexture" id="AtlasTexture_opmv5"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(3584, 0, 128, 128)
 
-[sub_resource type="Gradient" id="Gradient_5d614"]
-offsets = PackedFloat32Array(0.3647541, 0.99590164)
-colors = PackedColorArray(0.7058824, 0, 0, 1, 1, 1, 0, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2obs"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(3712, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c0q7b"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(3840, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kssg"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(4096, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_urp6x"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(4224, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0peol"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(4352, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_feajn"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(4480, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sl2n2"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(4608, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aqutl"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(2688, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_21lqm"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(2816, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6q12h"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(2944, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jyeyd"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(3072, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivo84"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(3200, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tvrgn"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(3328, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol3ml"]
+atlas = ExtResource("4_iqxao")
+region = Rect2(3456, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gkdjp"]
 atlas = ExtResource("4_7ggd4")
@@ -96,6 +149,61 @@ region = Rect2(896, 0, 128, 128)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_opmv5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2obs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c0q7b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kssg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_urp6x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0peol")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_feajn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sl2n2")
+}],
+"loop": 0,
+"name": &"down_l",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aqutl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_21lqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6q12h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jyeyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivo84")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tvrgn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol3ml")
+}],
+"loop": 0,
+"name": &"down_r",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_gkdjp")
 }, {
 "duration": 1.0,
@@ -167,6 +275,14 @@ animations = [{
 "speed": 6.0
 }]
 
+[sub_resource type="Curve" id="Curve_j1fpl"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.0869565), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_5d614"]
+offsets = PackedFloat32Array(0.2962963, 0.99590164)
+colors = PackedColorArray(0.41960785, 0, 1, 1, 1, 1, 1, 1)
+
 [node name="enemy_11" type="Node2D" unique_id=1555147275]
 script = ExtResource("1_ypu6k")
 
@@ -214,37 +330,17 @@ offset_transform_enabled = true
 theme = ExtResource("2_xgjik")
 text = "GRAVITY"
 
-[node name="top_right" type="CPUParticles2D" parent="CanvasLayer" unique_id=772037492]
-position = Vector2(723, 83)
-emitting = false
-amount = 50
-lifetime = 0.51
-preprocess = 0.75
-randomness = 1.0
-spread = 180.0
-gravity = Vector2(0, 100)
-initial_velocity_min = 102.76
-initial_velocity_max = 123.76
-scale_amount_min = 15.0
-scale_amount_max = 20.0
-scale_amount_curve = SubResource("Curve_j1fpl")
-color_ramp = SubResource("Gradient_5d614")
+[node name="PixilFrame5" type="Sprite2D" parent="CanvasLayer" unique_id=195896764]
+texture_filter = 1
+position = Vector2(1057, 555)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_gkdjp")
 
-[node name="top_left" type="CPUParticles2D" parent="CanvasLayer" unique_id=1635417317]
-position = Vector2(415, 83)
-emitting = false
-amount = 50
-lifetime = 0.51
-preprocess = 0.75
-randomness = 1.0
-spread = 180.0
-gravity = Vector2(0, 100)
-initial_velocity_min = 102.76
-initial_velocity_max = 123.76
-scale_amount_min = 15.0
-scale_amount_max = 20.0
-scale_amount_curve = SubResource("Curve_j1fpl")
-color_ramp = SubResource("Gradient_5d614")
+[node name="PixilFrame6" type="Sprite2D" parent="CanvasLayer" unique_id=1686761365]
+texture_filter = 1
+position = Vector2(128, 521)
+scale = Vector2(2, 2)
+texture = ExtResource("7_6per7")
 
 [node name="Node2D" type="Node2D" parent="CanvasLayer" unique_id=132620201]
 position = Vector2(284, -39)
@@ -267,17 +363,71 @@ texture_filter = 1
 position = Vector2(559.00006, 429)
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_j1fpl")
-animation = &"top_right"
+animation = &"down_r"
 autoplay = "idle"
+frame = 6
+frame_progress = 1.0
 
-[node name="PixilFrame5" type="Sprite2D" parent="CanvasLayer" unique_id=195896764]
-texture_filter = 1
-position = Vector2(1057, 554)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("6_gkdjp")
+[node name="top_right" type="CPUParticles2D" parent="CanvasLayer" unique_id=772037492]
+position = Vector2(723, 83)
+emitting = false
+amount = 50
+lifetime = 0.51
+preprocess = 0.75
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 102.76
+initial_velocity_max = 123.76
+scale_amount_min = 10.0
+scale_amount_max = 15.0
+scale_amount_curve = SubResource("Curve_j1fpl")
+color_ramp = SubResource("Gradient_5d614")
 
-[node name="PixilFrame6" type="Sprite2D" parent="CanvasLayer" unique_id=1686761365]
-texture_filter = 1
-position = Vector2(128, 520)
-scale = Vector2(2, 2)
-texture = ExtResource("7_6per7")
+[node name="top_left" type="CPUParticles2D" parent="CanvasLayer" unique_id=1635417317]
+position = Vector2(415, 83)
+emitting = false
+amount = 50
+lifetime = 0.51
+preprocess = 0.75
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 102.76
+initial_velocity_max = 123.76
+scale_amount_min = 10.0
+scale_amount_max = 15.0
+scale_amount_curve = SubResource("Curve_j1fpl")
+color_ramp = SubResource("Gradient_5d614")
+
+[node name="down_l" type="CPUParticles2D" parent="CanvasLayer" unique_id=501945706]
+position = Vector2(415, 174)
+emitting = false
+amount = 50
+lifetime = 0.51
+preprocess = 0.75
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 102.76
+initial_velocity_max = 123.76
+scale_amount_min = 10.0
+scale_amount_max = 15.0
+scale_amount_curve = SubResource("Curve_j1fpl")
+color_ramp = SubResource("Gradient_5d614")
+
+[node name="down_r" type="CPUParticles2D" parent="CanvasLayer" unique_id=1719656239]
+position = Vector2(720, 174)
+emitting = false
+amount = 50
+lifetime = 0.51
+preprocess = 0.75
+randomness = 1.0
+spread = 180.0
+gravity = Vector2(0, 100)
+initial_velocity_min = 102.76
+initial_velocity_max = 123.76
+scale_amount_min = 10.0
+scale_amount_max = 15.0
+scale_amount_curve = SubResource("Curve_j1fpl")
+color_ramp = SubResource("Gradient_5d614")

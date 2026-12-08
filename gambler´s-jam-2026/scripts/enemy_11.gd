@@ -13,6 +13,8 @@ extends Node2D
 
 @onready var top_right: CPUParticles2D = $CanvasLayer/top_right
 @onready var top_left: CPUParticles2D = $CanvasLayer/top_left
+@onready var down_l: CPUParticles2D = $CanvasLayer/down_l
+@onready var down_r: CPUParticles2D = $CanvasLayer/down_r
 
 
 
@@ -68,18 +70,21 @@ func _activate_state(state: State):
 			animated_sprite.play("idle")
 		State.ENEMY_SPAWN:
 			print("Spawn al 11")
-
+			animated_sprite.play("top_left")
+			await animated_sprite.animation_finished
+			top_left.emitting = true
+			animated_sprite.play("idle")
 			var spawners: Array = get_tree().get_nodes_in_group("enemy_spawner")
 			print(spawners.size())
 			for spawner in spawners:
 				spawner.interval = 1
 			enemy_spawn.offset_transform_scale = Vector2(1.5,1.5)
-			animated_sprite.play("top_left")
-			await animated_sprite.animation_finished
-			top_left.emitting = true
-			animated_sprite.play("idle")
 		State.PLATFORMS_SPEED:
 			print("Plataformas al 11")
+			animated_sprite.play("down_r")
+			await animated_sprite.animation_finished
+			down_r.emitting = true
+			animated_sprite.play("idle")
 			platforms.offset_transform_scale = Vector2(1.5, 1.5)
 
 			var platforms: Array = get_tree().get_nodes_in_group("platforms")
@@ -88,6 +93,10 @@ func _activate_state(state: State):
 				platform.get_node("AnimationPlayer").speed_scale = 5.0
 		State.JUMP_FORCE:
 			print("Salto al 11")
+			animated_sprite.play("down_l")
+			await animated_sprite.animation_finished
+			down_l.emitting = true
+			animated_sprite.play("idle")
 			jump.offset_transform_scale = Vector2(1.5,1.5)
 			player.JUMP_VELOCITY = -400
 
@@ -107,6 +116,7 @@ func _deactivate_state(state: State):
 				spawner.interval = 5
 		State.PLATFORMS_SPEED:
 			print("Plataformas normales")
+			down_r.emitting = false
 			platforms.offset_transform_scale = Vector2(1,1)
 
 			var platforms: Array = get_tree().get_nodes_in_group("platforms")
@@ -115,6 +125,7 @@ func _deactivate_state(state: State):
 				platform.get_node("AnimationPlayer").speed_scale = 1
 		State.JUMP_FORCE:
 			print("Salto normal")
+			down_l.emitting = false
 			jump.offset_transform_scale = Vector2(1,1)
 			player.JUMP_VELOCITY = -800
 func _physics_process(delta: float) -> void:
@@ -122,4 +133,5 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if current_state == State.GRAVITY:
+		await get_tree().create_timer(0.8).timeout
 		player.velocity.y = -200

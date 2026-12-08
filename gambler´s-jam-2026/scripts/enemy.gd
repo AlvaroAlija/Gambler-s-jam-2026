@@ -19,10 +19,8 @@ func _physics_process(delta: float) -> void:
 
 	velocity.x = direction * SPEED
 	
-	if velocity.x < 200:
-		$AnimatedSprite2D.flip_h = true
-	elif velocity.x > 200:
-		$AnimatedSprite2D.flip_h = false
+	if direction != 0:
+		$AnimatedSprite2D.flip_h = direction < 0
 
 
 

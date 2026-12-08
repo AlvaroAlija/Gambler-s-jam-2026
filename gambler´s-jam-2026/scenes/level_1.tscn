@@ -634,7 +634,6 @@ region_rect = Rect2(484, 356, 9, 3)
 [node name="enemy_11" parent="." unique_id=1555147275 node_paths=PackedStringArray("player") instance=ExtResource("2_2aecg")]
 position = Vector2(479, 52)
 player = NodePath("../player")
-change_interval = 5.0
 
 [node name="enemy spawner" parent="." unique_id=173707195 instance=ExtResource("3_6dial")]
 position = Vector2(-59, 560)
@@ -660,7 +659,7 @@ enemy = ExtResource("4_7nomh")
 position = Vector2(615, 442)
 
 [node name="camera offset" type="Node2D" parent="player" unique_id=1386963108]
-position = Vector2(3, -322)
+position = Vector2(-1, -399)
 
 [node name="Camera2D" type="Camera2D" parent="player/camera offset" unique_id=1323586090]
 zoom = Vector2(0.3, 0.3)

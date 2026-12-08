@@ -284,8 +284,8 @@ offsets = PackedFloat32Array(0.2962963, 0.99590164)
 colors = PackedColorArray(0.41960785, 0, 1, 1, 1, 1, 1, 1)
 
 [node name="enemy_11" type="Node2D" unique_id=1555147275]
+position = Vector2(2, -23)
 script = ExtResource("1_ypu6k")
-change_interval = null
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=226614094]
 
@@ -302,49 +302,55 @@ scale = Vector2(2, 2)
 texture = ExtResource("7_6per7")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1295902936]
-offset_top = -2.0
-offset_right = 1151.0
-offset_bottom = 248.0
+offset_left = 2.0
+offset_top = -25.0
+offset_right = 1153.0
+offset_bottom = 225.0
 color = Color(0.27058825, 0.2901961, 0.6117647, 0.47058824)
+metadata/_edit_use_anchors_ = true
 
 [node name="enemy_spawn" type="Label" parent="CanvasLayer" unique_id=457307790]
-offset_left = 21.0
-offset_top = 34.0
-offset_right = 347.0
-offset_bottom = 97.0
+offset_left = 23.0
+offset_top = 11.0
+offset_right = 349.0
+offset_bottom = 74.0
 offset_transform_enabled = true
 theme = ExtResource("2_xgjik")
 text = "ENEMY SPAWN"
+metadata/_edit_use_anchors_ = true
 
 [node name="friction" type="Label" parent="CanvasLayer" unique_id=1681682510]
-offset_left = 119.0
-offset_top = 137.0
-offset_right = 235.0
-offset_bottom = 200.0
+offset_left = 121.0
+offset_top = 114.0
+offset_right = 326.0
+offset_bottom = 177.0
 offset_transform_enabled = true
 theme = ExtResource("2_xgjik")
 text = "FRICTION"
+metadata/_edit_use_anchors_ = true
 
 [node name="platforms" type="Label" parent="CanvasLayer" unique_id=1864627763]
-offset_left = 816.0
-offset_top = 153.0
-offset_right = 1078.0
-offset_bottom = 216.0
+offset_left = 818.0
+offset_top = 130.0
+offset_right = 1080.0
+offset_bottom = 193.0
 offset_transform_enabled = true
 theme = ExtResource("2_xgjik")
 text = "PLATFORMS"
+metadata/_edit_use_anchors_ = true
 
 [node name="gravity" type="Label" parent="CanvasLayer" unique_id=1126977210]
-offset_left = 844.0
-offset_top = 49.0
-offset_right = 1029.0
-offset_bottom = 112.0
+offset_left = 846.0
+offset_top = 26.0
+offset_right = 1031.0
+offset_bottom = 89.0
 offset_transform_enabled = true
 theme = ExtResource("2_xgjik")
 text = "GRAVITY"
+metadata/_edit_use_anchors_ = true
 
 [node name="Node2D" type="Node2D" parent="CanvasLayer" unique_id=132620201]
-position = Vector2(284, -39)
+position = Vector2(286, -62)
 scale = Vector2(0.52, 0.52)
 
 [node name="PixilLayerBackgroundCopy" type="Sprite2D" parent="CanvasLayer/Node2D" unique_id=66360041]
@@ -370,7 +376,7 @@ frame = 6
 frame_progress = 1.0
 
 [node name="top_right" type="CPUParticles2D" parent="CanvasLayer" unique_id=772037492]
-position = Vector2(723, 83)
+position = Vector2(725, 60)
 emitting = false
 amount = 50
 lifetime = 0.51
@@ -386,7 +392,7 @@ scale_amount_curve = SubResource("Curve_j1fpl")
 color_ramp = SubResource("Gradient_5d614")
 
 [node name="top_left" type="CPUParticles2D" parent="CanvasLayer" unique_id=1635417317]
-position = Vector2(415, 83)
+position = Vector2(417, 60)
 emitting = false
 amount = 50
 lifetime = 0.51
@@ -402,7 +408,7 @@ scale_amount_curve = SubResource("Curve_j1fpl")
 color_ramp = SubResource("Gradient_5d614")
 
 [node name="down_l" type="CPUParticles2D" parent="CanvasLayer" unique_id=501945706]
-position = Vector2(415, 174)
+position = Vector2(417, 151)
 emitting = false
 amount = 50
 lifetime = 0.51
@@ -418,7 +424,7 @@ scale_amount_curve = SubResource("Curve_j1fpl")
 color_ramp = SubResource("Gradient_5d614")
 
 [node name="down_r" type="CPUParticles2D" parent="CanvasLayer" unique_id=1719656239]
-position = Vector2(720, 174)
+position = Vector2(722, 151)
 emitting = false
 amount = 50
 lifetime = 0.51

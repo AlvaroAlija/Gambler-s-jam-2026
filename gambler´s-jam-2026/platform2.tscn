@@ -5,46 +5,49 @@
 [ext_resource type="Texture2D" uid="uid://cjjxdbfkokb4j" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/tilemap.png" id="3_nh1ip"]
 [ext_resource type="Texture2D" uid="uid://bm3mqw4qnlyjl" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/tilemap_new_softy_sand.png" id="4_ddrqc"]
 
-[sub_resource type="Animation" id="Animation_kog3q"]
-resource_name = "Platform2"
-length = 5.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("platform:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 2.5),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(-993, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_hxwsn"]
+[sub_resource type="Animation" id="Animation_cyqip"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("platform:position")
+tracks/0/path = NodePath("Path2D/PathFollow2D:progress_ratio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(0, 0)]
+"values": [0.0]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_kugjt"]
+[sub_resource type="Animation" id="Animation_pdf6y"]
+resource_name = "move"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Path2D/PathFollow2D:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nh1ip"]
 _data = {
-&"Platform2": SubResource("Animation_kog3q"),
-&"RESET": SubResource("Animation_hxwsn")
+&"RESET": SubResource("Animation_cyqip"),
+&"move": SubResource("Animation_pdf6y")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
-size = Vector2(489, 71)
+[sub_resource type="Curve2D" id="Curve2D_ddrqc"]
+_data = {
+"points": PackedVector2Array(-297.1015, -5.8948708, 297.1015, 5.8948708, 0, 0, -9.431793, -117.897415, 9.431793, 117.897415, 325, 325, 238.15277, 16.505638, -238.15277, -16.505638, 0, 650, 2.3579483, 129.68716, -2.3579483, -129.68716, -325, 325, -260.55328, -7.073845, 260.55328, 7.073845, 0, 0)
+}
+point_count = 5
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_wtwhx"]
 texture = ExtResource("3_nh1ip")
@@ -432,26 +435,46 @@ texture = ExtResource("4_ddrqc")
 sources/0 = SubResource("TileSetAtlasSource_wtwhx")
 sources/1 = SubResource("TileSetAtlasSource_82gxd")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
+size = Vector2(489, 71)
+
 [node name="platform" type="Node2D" unique_id=1089211754 groups=["platforms"]]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=965438897]
-libraries/ = SubResource("AnimationLibrary_kugjt")
-autoplay = &"Platform2"
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1176874646]
+libraries/ = SubResource("AnimationLibrary_nh1ip")
+autoplay = &"move"
 
-[node name="platform" type="AnimatableBody2D" parent="." unique_id=466208040]
+[node name="Path2D" type="Path2D" parent="." unique_id=838415666]
+position = Vector2(2.0000076, -3)
+scale = Vector2(1.6284614, 0.9061538)
+curve = SubResource("Curve2D_ddrqc")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path2D" unique_id=1267214536]
+rotation = 0.019838663
+scale = Vector2(0.6140767, 1.1035656)
+rotates = false
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Path2D/PathFollow2D" unique_id=1658575247]
+remote_path = NodePath("../../platform")
+
+[node name="platform" type="AnimatableBody2D" parent="Path2D" unique_id=466208040]
+rotation = 0.019838665
+scale = Vector2(0.6140767, 1.1035656)
 script = ExtResource("1_cyqip")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="platform" unique_id=1798694477]
-position = Vector2(-0.5, -11)
-shape = SubResource("RectangleShape2D_j1fpl")
-
-[node name="spikes" parent="platform" unique_id=175410985 instance=ExtResource("2_pdf6y")]
-position = Vector2(90, 88)
-rotation = -3.1415925
-
-[node name="TileMapLayer" type="TileMapLayer" parent="platform" unique_id=819638963]
+[node name="TileMapLayer" type="TileMapLayer" parent="Path2D/platform" unique_id=819638963]
 texture_filter = 1
-position = Vector2(0, 24.999998)
-scale = Vector2(5, 5)
-tile_map_data = PackedByteArray("AAD9////AQAAAAYAAAD+////AQABAAYAAAD/////AQACAAYAAAAAAP//AQADAAYAAAABAP//AQAEAAYAAAACAP//AQAFAAYAAAA=")
+position = Vector2(1.4528632e-07, 24.999994)
+scale = Vector2(4.999999, 4.999999)
+tile_map_data = PackedByteArray("AAD9////AAAAAAgAAAD+////AAABAAgAAAD/////AAACAAgAAAAAAP//AAADAAgAAAABAP//AAAEAAgAAAACAP//AAAFAAgAAAA=")
 tile_set = SubResource("TileSet_j1fpl")
+
+[node name="spikes" parent="Path2D/platform" unique_id=175410985 instance=ExtResource("2_pdf6y")]
+position = Vector2(89.99999, 87.999985)
+rotation = -3.1415925
+scale = Vector2(0.9999999, 0.9999999)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Path2D/platform" unique_id=1798694477]
+position = Vector2(-0.49999997, -10.999999)
+scale = Vector2(0.9999998, 0.9999998)
+shape = SubResource("RectangleShape2D_j1fpl")

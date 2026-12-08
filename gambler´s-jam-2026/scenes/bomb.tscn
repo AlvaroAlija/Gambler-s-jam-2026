@@ -154,6 +154,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_btcqa"]
 radius = 153.1176
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_j1fpl"]
+radius = 43.011627
+
 [node name="bomb" type="Node2D" unique_id=1928211000]
 script = ExtResource("1_vpdcx")
 
@@ -161,13 +164,17 @@ script = ExtResource("1_vpdcx")
 texture_filter = 1
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_j1fpl")
-frame = 19
-frame_progress = 1.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=122845300]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1074031128]
 shape = SubResource("CircleShape2D_btcqa")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1084049141]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=892821663]
+position = Vector2(-1, 9)
+shape = SubResource("CircleShape2D_j1fpl")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

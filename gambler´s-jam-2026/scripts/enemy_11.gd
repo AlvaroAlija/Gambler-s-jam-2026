@@ -140,4 +140,4 @@ func _physics_process(delta: float) -> void:
 
 	if current_state == State.GRAVITY:
 		await get_tree().create_timer(0.8).timeout
-		player.velocity.y = -200
+		player.velocity.y = -100

@@ -310,41 +310,46 @@ color = Color(0.27058825, 0.2901961, 0.6117647, 0.47058824)
 metadata/_edit_use_anchors_ = true
 
 [node name="enemy_spawn" type="Label" parent="CanvasLayer" unique_id=457307790]
-offset_left = 23.0
-offset_top = 11.0
+anchors_preset = -1
+offset_left = 24.0
+offset_top = 24.0
 offset_right = 349.0
-offset_bottom = 74.0
+offset_bottom = 98.0
 offset_transform_enabled = true
+offset_transform_scale = Vector2(0.47, 0.47)
 theme = ExtResource("2_xgjik")
-text = "ENEMY SPAWN"
+text = "ENEMIES"
 metadata/_edit_use_anchors_ = true
 
 [node name="friction" type="Label" parent="CanvasLayer" unique_id=1681682510]
-offset_left = 121.0
-offset_top = 114.0
-offset_right = 326.0
-offset_bottom = 177.0
+offset_left = 16.0
+offset_top = 112.0
+offset_right = 362.0
+offset_bottom = 186.0
 offset_transform_enabled = true
+offset_transform_scale = Vector2(0.47, 0.47)
 theme = ExtResource("2_xgjik")
 text = "FRICTION"
 metadata/_edit_use_anchors_ = true
 
 [node name="platforms" type="Label" parent="CanvasLayer" unique_id=1864627763]
-offset_left = 818.0
-offset_top = 130.0
-offset_right = 1080.0
-offset_bottom = 193.0
+offset_left = 742.0
+offset_top = 116.0
+offset_right = 1172.0
+offset_bottom = 190.0
 offset_transform_enabled = true
+offset_transform_scale = Vector2(0.47, 0.47)
 theme = ExtResource("2_xgjik")
 text = "PLATFORMS"
 metadata/_edit_use_anchors_ = true
 
 [node name="gravity" type="Label" parent="CanvasLayer" unique_id=1126977210]
-offset_left = 846.0
-offset_top = 26.0
-offset_right = 1031.0
-offset_bottom = 89.0
+offset_left = 792.0
+offset_top = 24.0
+offset_right = 1117.0
+offset_bottom = 98.0
 offset_transform_enabled = true
+offset_transform_scale = Vector2(0.47, 0.47)
 theme = ExtResource("2_xgjik")
 text = "GRAVITY"
 metadata/_edit_use_anchors_ = true

@@ -19,10 +19,10 @@ script = ExtResource("1_ekxnf")
 
 [node name="title" type="Label" parent="." unique_id=1498453951]
 layout_mode = 0
-offset_left = 448.0
-offset_top = 105.0
-offset_right = 703.0
-offset_bottom = 168.0
+offset_left = 363.0
+offset_top = 82.0
+offset_right = 789.0
+offset_bottom = 156.0
 theme = ExtResource("1_l6cm7")
 text = "GAME TITLE"
 

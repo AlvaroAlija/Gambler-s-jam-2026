@@ -65,7 +65,7 @@ func _activate_state(state: State):
 	match state:
 		State.GRAVITY:
 			print("Gravedad al 11")
-			gravity.offset_transform_scale = Vector2(1.5,1.5)
+			gravity.offset_transform_scale = Vector2(1,1)
 			animated_sprite.play("top_right")
 			await animated_sprite.animation_finished
 			top_right.emitting=true
@@ -78,7 +78,7 @@ func _activate_state(state: State):
 			for spawner in spawners:
 				spawner.interval = 1.0
 				spawner.timer = min(spawner.timer, 1.0)
-			enemy_spawn.offset_transform_scale = Vector2(1.5, 1.5)
+			enemy_spawn.offset_transform_scale = Vector2(1, 1)
 
 			animated_sprite.play("top_left")
 			await animated_sprite.animation_finished
@@ -90,7 +90,7 @@ func _activate_state(state: State):
 			await animated_sprite.animation_finished
 			down_r.emitting = true
 			animated_sprite.play("idle")
-			platforms.offset_transform_scale = Vector2(1.5, 1.5)
+			platforms.offset_transform_scale = Vector2(0.9, 0.9)
 
 			var platforms: Array = get_tree().get_nodes_in_group("platforms")
 
@@ -102,7 +102,7 @@ func _activate_state(state: State):
 			await animated_sprite.animation_finished
 			down_l.emitting = true
 			animated_sprite.play("idle")
-			friction.offset_transform_scale = Vector2(1.5,1.5)
+			friction.offset_transform_scale = Vector2(1,1)
 			player.friction = 5
 			player.acceleration = 1500
 			player.particles = true
@@ -112,11 +112,11 @@ func _deactivate_state(state: State):
 		State.GRAVITY:
 			print("Gravedad normal")
 			top_right.emitting=false
-			gravity.offset_transform_scale = Vector2(1,1)
+			gravity.offset_transform_scale = Vector2(0.47,0.47)
 		State.ENEMY_SPAWN:
 			print("Spawn normal")
 			top_left.emitting = false
-			enemy_spawn.offset_transform_scale = Vector2(1,1)
+			enemy_spawn.offset_transform_scale = Vector2(0.47,0.47)
 			var spawners: Array = get_tree().get_nodes_in_group("enemy_spawner")
 			
 			for spawner in spawners:
@@ -124,8 +124,7 @@ func _deactivate_state(state: State):
 		State.PLATFORMS_SPEED:
 			print("Plataformas normales")
 			down_r.emitting = false
-			platforms.offset_transform_scale = Vector2(1,1)
-
+			platforms.offset_transform_scale = Vector2(0.47,0.47)
 			var platforms: Array = get_tree().get_nodes_in_group("platforms")
 
 			for platform in platforms:
@@ -133,7 +132,7 @@ func _deactivate_state(state: State):
 		State.FRICTION:
 			print("Salto normal")
 			down_l.emitting = false
-			friction.offset_transform_scale = Vector2(1,1)
+			friction.offset_transform_scale = Vector2(0.47,0.47)
 			player.friction = 5000
 			player.acceleration = 2500
 			player.particles = false

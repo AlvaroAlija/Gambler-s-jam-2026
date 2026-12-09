@@ -656,7 +656,7 @@ position = Vector2(17034, 240)
 enemy = ExtResource("4_7nomh")
 
 [node name="player" parent="." unique_id=1280178743 instance=ExtResource("5_1s4pk")]
-position = Vector2(10156, -169)
+position = Vector2(495, 437)
 
 [node name="camera offset" type="Node2D" parent="player" unique_id=1386963108]
 position = Vector2(-1, -399)

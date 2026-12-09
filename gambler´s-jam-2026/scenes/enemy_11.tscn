@@ -291,13 +291,13 @@ script = ExtResource("1_ypu6k")
 
 [node name="PixilFrame5" type="Sprite2D" parent="CanvasLayer" unique_id=195896764]
 texture_filter = 1
-position = Vector2(1057, 557)
+position = Vector2(1057, 633.0975)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("6_gkdjp")
 
 [node name="PixilFrame6" type="Sprite2D" parent="CanvasLayer" unique_id=1686761365]
 texture_filter = 1
-position = Vector2(126, 525)
+position = Vector2(126, 601.0975)
 scale = Vector2(2, 2)
 texture = ExtResource("7_6per7")
 

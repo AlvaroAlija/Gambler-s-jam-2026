@@ -76,7 +76,7 @@ func _activate_state(state: State):
 			var spawners: Array = get_tree().get_nodes_in_group("enemy_spawner")
 			print("Spawners encontrados: ", spawners.size())
 			for spawner in spawners:
-				spawner.interval = 1.0
+				spawner.interval = 2.0
 				spawner.timer = min(spawner.timer, 1.0)
 			enemy_spawn.offset_transform_scale = Vector2(1, 1)
 
@@ -142,4 +142,4 @@ func _physics_process(delta: float) -> void:
 
 	if current_state == State.GRAVITY:
 		await get_tree().create_timer(0.8).timeout
-		player.velocity.y = -150
+		player.velocity.y = -175

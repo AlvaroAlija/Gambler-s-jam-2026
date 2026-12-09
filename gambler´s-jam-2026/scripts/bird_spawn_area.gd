@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var bird : PackedScene
-@export var spawn_count : int = 5
+@export var spawn_count : int = 4
 @export var target : CharacterBody2D
 func spawn():
 	if bird:

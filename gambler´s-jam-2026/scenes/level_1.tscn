@@ -643,10 +643,6 @@ enemy = ExtResource("4_7nomh")
 position = Vector2(10552, 164)
 enemy = ExtResource("4_7nomh")
 
-[node name="enemy spawner3" parent="." unique_id=1606567133 instance=ExtResource("3_6dial")]
-position = Vector2(14118, 162)
-enemy = ExtResource("4_7nomh")
-
 [node name="enemy spawner4" parent="." unique_id=2055506672 instance=ExtResource("3_6dial")]
 position = Vector2(14457, 642)
 enemy = ExtResource("4_7nomh")
@@ -717,10 +713,6 @@ rotation = 3.1415927
 position = Vector2(7665, -423)
 rotation = 3.1415927
 
-[node name="spikes7" parent="spikes" unique_id=563975307 instance=ExtResource("8_isj1j")]
-position = Vector2(9196, -345)
-rotation = 3.1415927
-
 [node name="spikes12" parent="spikes" unique_id=1853533889 instance=ExtResource("8_isj1j")]
 position = Vector2(12486, -900)
 rotation = 3.1415927
@@ -762,7 +754,7 @@ shape = SubResource("WorldBoundaryShape2D_5d614")
 
 [node name="bird_spawn_area" parent="." unique_id=2052272656 node_paths=PackedStringArray("target") instance=ExtResource("16_7nomh")]
 position = Vector2(3414, 710)
-spawn_count = 5
+spawn_count = 4
 target = NodePath("../player")
 
 [node name="platform_2_1" parent="." unique_id=2033072082 instance=ExtResource("15_6dial")]

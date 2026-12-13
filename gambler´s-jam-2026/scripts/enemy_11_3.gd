@@ -65,19 +65,23 @@ func _activate_state(state: State):
 	match state:
 		State.GRAVITY:
 			print("Gravedad al 11")
-			gravity.offset_transform_scale = Vector2(0.85,0.85)
+			
 			animated_sprite.play("mid_right")
 			await animated_sprite.animation_finished
+			gravity.offset_transform_scale = Vector2(0.85,0.85)
 			mid_right.emitting=true
 			animated_sprite.play("idle")
 		State.ENEMY_SPAWN:
 			print("Spawn al 11")
 			bird_spawn_area.spawn()
+
 			var spawners: Array = get_tree().get_nodes_in_group("enemy_spawner")
 			print("Spawners encontrados: ", spawners.size())
+
 			for spawner in spawners:
 				spawner.interval = 2.0
 				spawner.timer = min(spawner.timer, 1.0)
+
 			enemy_spawn.offset_transform_scale = Vector2(0.85, 0.85)
 
 			animated_sprite.play("left")
@@ -141,5 +145,5 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if current_state == State.GRAVITY:
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(1).timeout
 		player.velocity.y = -175

@@ -72,62 +72,6 @@ region = Rect2(256, 384, 128, 128)
 atlas = ExtResource("3_u7cj1")
 region = Rect2(384, 384, 128, 128)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_dwoo2"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1gee4"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ibkgy"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xnpgc"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(384, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2ixvm"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(0, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d434h"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(128, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jvtff"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(256, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ct2dg"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(384, 128, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g0nir"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(0, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_a0pcf"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(128, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_f0xes"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(256, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1w2dy"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(384, 256, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_21v1s"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(0, 384, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_e0try"]
-atlas = ExtResource("4_svmxw")
-region = Rect2(128, 384, 128, 128)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_oej1n"]
 atlas = ExtResource("5_wlv5t")
 region = Rect2(0, 0, 128, 128)
@@ -409,48 +353,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dwoo2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1gee4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ibkgy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_xnpgc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2ixvm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_d434h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jvtff")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ct2dg")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_g0nir")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_a0pcf")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_f0xes")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1w2dy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_21v1s")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_e0try")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_oej1n")
 }, {
 "duration": 1.0,
@@ -633,7 +535,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_h57u1")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"right",
 "speed": 6.0
 }]
@@ -739,9 +641,10 @@ texture_filter = 1
 position = Vector2(554.7692, 400.77902)
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_fxder")
-animation = &"right"
+animation = &"left"
 autoplay = "idle"
-frame_progress = 0.13017963
+frame = 13
+frame_progress = 1.0
 
 [node name="left" type="CPUParticles2D" parent="CanvasLayer" unique_id=37693519]
 position = Vector2(442.19388, 155.8702)

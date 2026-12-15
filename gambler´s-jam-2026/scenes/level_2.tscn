@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://b0iu116ub2ejt" path="res://enemy_11_2.tscn" id="18_7qsfm"]
 [ext_resource type="Texture2D" uid="uid://bg62fhfushnca" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/collectibles_life2.png" id="18_vwjju"]
 [ext_resource type="Texture2D" uid="uid://vxk3ybncwere" path="res://kenney_pixel-platformer-food-expansion/Tilemap/tilemap.png" id="19_bv48q"]
+[ext_resource type="AudioStream" uid="uid://tni4x33lvwe4" path="res://assets/music/free_audio_library-soft-instrumental-jazz-golden-neckline-368576.mp3" id="22_1sb0y"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5d614"]
 normal = Vector2(-0.0056021526, -0.99998426)
@@ -444,7 +445,7 @@ position = Vector2(17034, 240)
 enemy = ExtResource("4_k6a82")
 
 [node name="player" parent="." unique_id=1280178743 instance=ExtResource("5_1sb0y")]
-position = Vector2(18936, -53)
+position = Vector2(623, 450)
 
 [node name="camera offset" type="Node2D" parent="player" unique_id=1386963108]
 position = Vector2(-1, -399)
@@ -452,6 +453,14 @@ position = Vector2(-1, -399)
 [node name="Camera2D" type="Camera2D" parent="player/camera offset" unique_id=1323586090]
 zoom = Vector2(0.3, 0.3)
 position_smoothing_enabled = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="player" unique_id=671837570]
+position = Vector2(9, 10)
+stream = ExtResource("22_1sb0y")
+autoplay = true
+attenuation = 1e-05
+bus = &"music"
+parameters/looping = true
 
 [node name="moving_platform_2" parent="." unique_id=1089211754 instance=ExtResource("6_vhnap")]
 position = Vector2(5663, 44)

@@ -77,7 +77,7 @@ animations = [{
 size = Vector2(38, 102)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
-size = Vector2(92, 43)
+size = Vector2(92, 42)
 
 [node name="enemy" type="CharacterBody2D" unique_id=1466204883 groups=["enemy"]]
 script = ExtResource("1_md0e3")
@@ -98,7 +98,7 @@ rotation = 1.5707964
 shape = SubResource("RectangleShape2D_xcm0r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=964462635]
-position = Vector2(3, -6.5)
+position = Vector2(3, -7)
 shape = SubResource("RectangleShape2D_j1fpl")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

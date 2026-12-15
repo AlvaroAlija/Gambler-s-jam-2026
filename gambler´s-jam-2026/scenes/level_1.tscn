@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://cat7lv5dyikuy" path="res://scenes/bird_spawn_area.tscn" id="16_7nomh"]
 [ext_resource type="Script" uid="uid://dmhwdupbv7i7g" path="res://scripts/final.gd" id="17_x2xxo"]
 [ext_resource type="Texture2D" uid="uid://bg62fhfushnca" path="res://assets/Berie's_Adventure_Seaside_Asset_Pack_Free/Spritesheet/collectibles_life2.png" id="18_2cbcq"]
+[ext_resource type="AudioStream" uid="uid://c58m0xgs76qk7" path="res://assets/music/free_audio_library-free-jazz-guitar-vibe-soft-strings-cafe-394352.mp3" id="19_2cbcq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yavf8"]
 texture = ExtResource("10_tr1x6")
@@ -759,7 +760,7 @@ position = Vector2(17034, 240)
 enemy = ExtResource("4_7nomh")
 
 [node name="player" parent="." unique_id=1280178743 instance=ExtResource("5_1s4pk")]
-position = Vector2(495, 437)
+position = Vector2(561, 431)
 
 [node name="camera offset" type="Node2D" parent="player" unique_id=1386963108]
 position = Vector2(-1, -399)
@@ -767,6 +768,14 @@ position = Vector2(-1, -399)
 [node name="Camera2D" type="Camera2D" parent="player/camera offset" unique_id=1323586090]
 zoom = Vector2(0.3, 0.3)
 position_smoothing_enabled = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="player" unique_id=159754372]
+position = Vector2(10, 14)
+stream = ExtResource("19_2cbcq")
+autoplay = true
+attenuation = 1e-05
+bus = &"music"
+parameters/looping = true
 
 [node name="moving_platform_1" parent="." unique_id=1304411473 instance=ExtResource("6_x2xxo")]
 position = Vector2(1412, 354)

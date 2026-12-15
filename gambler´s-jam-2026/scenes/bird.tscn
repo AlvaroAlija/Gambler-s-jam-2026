@@ -30,7 +30,7 @@ radius = 2.7777781
 height = 19.333334
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j1fpl"]
-size = Vector2(126, 11)
+size = Vector2(126, 56.5)
 
 [node name="bird" type="CharacterBody2D" unique_id=894116472]
 collision_layer = 2
@@ -55,7 +55,7 @@ scale = Vector2(3, 3)
 shape = SubResource("CapsuleShape2D_5d614")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=160915690]
-position = Vector2(7, -19)
+position = Vector2(7, 3.75)
 shape = SubResource("RectangleShape2D_j1fpl")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
